@@ -8,7 +8,6 @@ const Login = () => {
       <div className="border-b border-white/10">
         <Header />
       </div>
-      <hr />
 
       {/* Form */}
       <form
