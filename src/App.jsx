@@ -1,12 +1,11 @@
 import "./index.css";
+import Body from "./components/Body";
 
 function App() {
 
   return (
-    <>
-      <p className="text-3xl font-bold underline">My React App</p>
-    </>
+    <Body />
   )
 }
 
-export default App
+export default App;
