@@ -1,37 +1,60 @@
 import React from 'react';
 import Header from "./Header";
-import { BG_URL } from "../utils/constants";
 
 const Login = () => {
   return (
-    <div>
-      <Header />
-
-      {/* Background image with dark overlay */}
-      <div className="absolute inset-0 -z-10">
-        <img className="h-screen w-screen object-cover" src={BG_URL} alt="background" />
-        <div className="absolute inset-0 bg-black/50"></div>
+    <div className="min-h-screen bg-linear-to-b from-[#45131a] via-[#1a0508] to-black text-white">
+      {/* Header with bottom border */}
+      <div className="border-b border-white/10">
+        <Header />
       </div>
+      <hr />
 
-      {/* Centered content */}
-      <form className="absolute inset-x-0 top-1/3 mx-auto w-8/12 md:w-5/12 text-center text-white">
-        <h1 className="text-4xl md:text-6xl font-bold m-2">
-          Unlimited movies, shows, and more
+      {/* Form */}
+      <form
+        onSubmit={(e) => e.preventDefault()}
+        className="mx-auto mt-12 w-11/12 max-w-[550px]"
+      >
+        <h1 className="text-3xl md:text-4xl font-bold">
+          Enter your info to sign in
         </h1>
-
-        <h5 className="text-xl md:text-2xl font-semibold m-2">
-          Starts at ₹149. Cancel at any time.
-        </h5>
-
-        <p className="m-2 mt-6">
-          Ready to watch? Enter your email to create or restart your membership.
+        <p className="mt-2 text-lg text-gray-300">
+          Or get started with a new account.
         </p>
 
-        <div className="flex flex-col md:flex-row justify-center gap-2 m-2">
-          <input type="text" placeholder="Email address" className="p-4 w-full md:w-8/12 bg-black/60 border border-gray-500 rounded" />
-          <button type="submit" className="p-4 px-6 bg-red-600 hover:bg-red-700 font-semibold text-xl rounded"
-          >Get Started &gt;</button>
-        </div>
+        <input
+          type="text"
+          placeholder="Email or mobile number"
+          className="mt-8 w-full rounded border border-gray-500 bg-black/60 px-5 py-4 placeholder-gray-300 focus:border-white focus:outline-none"
+        />
+
+        <button
+          type="submit"
+          className="mt-4 w-full rounded bg-red-600 py-4 text-lg font-semibold hover:bg-red-700"
+        >
+          Continue
+        </button>
+
+        <button
+          type="button"
+          className="mt-12 flex items-center gap-1 text-white hover:underline"
+        >
+          Get Help
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="h-4 w-4"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+
+        <p className="mt-8 text-sm text-gray-400">
+          This page is protected by Google reCAPTCHA to ensure you're not a bot.
+        </p>
       </form>
     </div>
   );
