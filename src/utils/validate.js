@@ -32,3 +32,25 @@ export const validateLogin = (email, password) => {
     // null means no errors: both inputs passed validation.
     return null;
 };
+
+export const validateProfile = (name, email, phone) => {
+
+    // Name: letters and spaces only, 2-50 characters (e.g. "Shiwali Saraswat")
+    const isNameValid = /^[a-zA-Z ]{2,50}$/;
+
+    // Email: one "@", letters, digits, dots, and hyphens, ends with(.com, .in)
+    const isEmailValid = /^([a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$/.test(
+        email
+    );
+
+    // Phone (Indian mobile): 10 digits starting with 6-9
+    const isPhoneValid = /^[6-9]\d{9}$/; 
+
+    // Return the first error found, so the UI can show one message at a time.
+    if (!isNameValid) return "Name is not valid";
+    if (!isEmailValid) return "Email ID is not valid";
+    if (!isPhoneValid) return "Phone is not valid";
+
+    // null means no errors: both inputs passed validation.
+    return null;
+};
