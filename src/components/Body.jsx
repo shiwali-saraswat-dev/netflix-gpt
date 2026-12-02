@@ -3,6 +3,7 @@ import { createBrowserRouter } from "react-router-dom";
 import Browse from "./Browse";
 import Signup from "./Signup";
 import Login from "./Login";
+import Profile from "./Profile";
 import { RouterProvider } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../utils/firebase";
@@ -26,6 +27,10 @@ const Body = () => {
       path: "/browse",
       element: <Browse />,
     },
+    {
+      path: "/profile",
+      element: <Profile />,
+    },
     { 
       path: "*", 
       element: <Error /> 
@@ -35,6 +40,7 @@ const Body = () => {
   useEffect(() => {
     onAuthStateChanged(auth, (user) => {
       if (user) {
+        console.log("LoggedIn User: ", user);
         // User is signed in, see docs for a list of available properties
         // https://firebase.google.com/docs/reference/js/auth.user
         const { uid, email, displayName } = user;
