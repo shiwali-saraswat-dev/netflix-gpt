@@ -13,9 +13,9 @@ const Header = () => {
   const menuRef = useRef(null);
 
   // testing purpose only: replace with user?.photoURL once the photo is saved in Redux
-  const testUser = {
-    photoUrl: "https://avatars.githubusercontent.com/u/52657827?s=96&v=4",
-  };
+  // const testUser = {
+  //   photoUrl: "https://avatars.githubusercontent.com/u/52657827?s=96&v=4",
+  // };
 
   // Close on outside click or Esc
   useEffect(() => {
