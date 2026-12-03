@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import Header from "./Header";
 import { BG_URL } from "../utils/constants";
-import { validateLogin } from "../utils/validate";
+import { validateSignUp } from "../utils/validate";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../utils/firebase";
 
@@ -15,7 +15,7 @@ const Signup = () => {
     console.log("email: ", email.current.value);
     console.log("password: ", password.current.value);
 
-    const message = validateLogin(email.current.value, password.current.value);
+    const message = validateSignUp(email.current.value, password.current.value);
     console.log("message: ", message)
     setErrorMessage(message);
 

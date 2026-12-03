@@ -1,56 +1,70 @@
+// src/utils/validate.js
+
+// Regex patterns live in one place so every form uses the same rules.
+
+// Email: letters, digits and . _ % - before one "@", then a domain ending in a TLD (.com, .in)
+const EMAIL_REGEX = /^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+// Password: 8+ characters with at least one digit, one lowercase and one uppercase letter.
+// (?=...) is a "lookahead": it checks a rule without consuming characters,
+// so every rule is verified against the whole string.
+const PASSWORD_REGEX = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/;
+
+// Name: letters and spaces only, 2-50 characters (e.g. "Shiwali Saraswat")
+const NAME_REGEX = /^[a-zA-Z ]{2,50}$/;
+
+// Phone (Indian mobile): 10 digits starting with 6-9
+const PHONE_REGEX = /^[6-9]\d{9}$/;
+
+const PASSWORD_HINT =
+    "Password needs 8+ characters with an uppercase letter, a lowercase letter and a number";
+
 /**
- * Validates login form input (email and password).
+ * Login: only check the email format and that a password was typed.
+ * Password strength is NOT checked here, because Firebase decides if the
+ * password is correct (and older passwords may not follow the newer rules).
  *
- * @param {string} email - The email address entered by the user.
- * @param {string} password - The password entered by the user.
- * @returns {string|null} An error message for the first failed check,
- *                        or null if both email and password are valid.
+ * @returns {string|null} The first error message, or null if valid.
  */
 export const validateLogin = (email, password) => {
-    // Email format check:
-    // - local part: letters, digits, and . _ % -
-    // - one "@" symbol
-    // - domain: letters, digits, dots, and hyphens
-    // - ends with a dot followed by a TLD of at least 2 letters (e.g. .com, .in)
-    const isEmailValid = /^([a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$/.test(
-        email
-    );
+    if (!EMAIL_REGEX.test(email)) return "Email ID is not valid";
+    if (!password) return "Password is required";
 
-    // Password strength check. The password must:
-    // - be at least 8 characters long
-    // - contain at least one digit            -> (?=.*\d)
-    // - contain at least one lowercase letter -> (?=.*[a-z])
-    // - contain at least one uppercase letter -> (?=.*[A-Z])
-    // (?=...) is a "lookahead": it checks a rule without consuming characters,
-    // so all rules are verified against the whole string.
-    const isPasswordValid = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/;
-
-    // Return the first error found, so the UI can show one message at a time.
-    if (!isEmailValid) return "Email ID is not valid";
-    if (!isPasswordValid) return "Password is not valid";
-
-    // null means no errors: both inputs passed validation.
     return null;
 };
 
-export const validateProfile = (name, email, phone) => {
+/**
+ * Sign up: email format plus password strength.
+ *
+ * @returns {string|null} The first error message, or null if valid.
+ */
+export const validateSignUp = (email, password) => {
+    if (!EMAIL_REGEX.test(email)) return "Email ID is not valid";
+    if (!PASSWORD_REGEX.test(password)) return PASSWORD_HINT;
 
-    // Name: letters and spaces only, 2-50 characters (e.g. "Shiwali Saraswat")
-    const isNameValid = /^[a-zA-Z ]{2,50}$/;
+    return null;
+};
 
-    // Email: one "@", letters, digits, dots, and hyphens, ends with(.com, .in)
-    const isEmailValid = /^([a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$/.test(
-        email
-    );
+/**
+ * Profile page: name is required; the new password is optional,
+ * but if one is entered it must meet the strength rule.
+ * Email is read-only on the profile page, so it is not validated here.
+ *
+ * @returns {string|null} The first error message, or null if valid.
+ */
+export const validateProfile = (name, newPassword = "") => {
+    if (!NAME_REGEX.test(name)) return "Name should be 2-50 letters and spaces only";
+    if (newPassword && !PASSWORD_REGEX.test(newPassword)) return PASSWORD_HINT;
 
-    // Phone (Indian mobile): 10 digits starting with 6-9
-    const isPhoneValid = /^[6-9]\d{9}$/; 
+    return null;
+};
 
-    // Return the first error found, so the UI can show one message at a time.
-    if (!isNameValid) return "Name is not valid";
-    if (!isEmailValid) return "Email ID is not valid";
-    if (!isPhoneValid) return "Phone is not valid";
+/**
+ * Optional: phone check, for when you add a phone field back.
+ * Note that Firebase's updateProfile cannot store a phone number.
+ */
+export const validatePhone = (phone) => {
+    if (!PHONE_REGEX.test(phone)) return "Phone is not valid";
 
-    // null means no errors: both inputs passed validation.
     return null;
 };
