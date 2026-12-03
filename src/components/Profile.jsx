@@ -1,69 +1,96 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { updateProfile, updatePassword } from "firebase/auth";
 import Header from "./Header";
-import { validateProfile } from "../utils/validate";
-import { updateProfile } from "firebase/auth";
 import { auth } from "../utils/firebase";
+import { addUser } from "../utils/userSlice";
+import { validateProfile } from "../utils/validate";
 
-const profile = () => {
-    const [message, setMessage] = useState(null);
+const inputClass =
+  "w-full my-2 border border-gray-500 bg-black/60 px-5 py-4 placeholder-gray-300 focus:border-white focus:outline-none";
 
-    const displayName = useRef(null);
-    const email = useRef(null);
-    const phoneNumber = useRef(null);
+const ProfileForm = ({ user }) => {
+  const dispatch = useDispatch();
 
-    const handleClick = () => 
-    {
-        const errorMessage = validateProfile(displayName.current.value, email.current.value, phoneNumber.current.value);
-        // console.log("errorMessage: ", errorMessage);
-        setMessage(errorMessage);
+  const [displayName, setDisplayName] = useState(user.displayName || "");
+  const [newPassword, setNewPassword] = useState(""); // never pre-filled, never stored
+  const [message, setMessage] = useState("");
 
-        if(errorMessage) return;
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-        // Profile
-        updateProfile(auth.currentUser, {
-            displayName: displayName.current.value, 
-            email: email.current.value,
-            phoneNumber: phoneNumber.current.value,
-        }).then(() => {
-            // Profile updated!
-            console.log("Profile Update Success");
-        }).catch((error) => {
-            // An error occurred
-            const apiErrorCode = error.code;
-            const apiErrorMessage = error.message;
-            // console.log("apiErrorCode: ", apiErrorCode);
-            // console.log("apiErrorMessage: ", apiErrorMessage);
-            setMessage(apiErrorCode + "-" + apiErrorMessage);
-        });
+    const name = displayName.trim();
+    const pass = newPassword.trim();
 
-        console.log("displayName: ", displayName.current.value);
-        console.log("email: ", email.current.value);
-        console.log("phoneNumber", phoneNumber.current.value);
-    };
+    const validationError = validateProfile(name, pass);
+    setMessage(validationError || "");
+    if (validationError) return;
 
-    return (
-        <div className="min-h-screen bg-linear-to-b from-[#45131a] via-[#1a0508] to-black text-white">
-            {/* Header with bottom border */}
-            <div className="relative z-10 border-b border-white/10 min-h-[80px]">
-                <Header />
-            </div>
+    try {
+      // updateProfile only supports displayName and photoURL
+      await updateProfile(auth.currentUser, { displayName: name });
 
-            {/* Form */}
-            <form onSubmit={(e) => e.preventDefault()} className="mx-auto mt-15 w-11/12 max-w-[550px]">
-                <h1 className="text-3xl md:text-4xl mx-35 my-4 font-bold">Manage Profile</h1>
+      // ...user keeps uid, email and photoURL; only the name changes
+      dispatch(addUser({ ...user, displayName: name }));
 
-                <input type="text" ref={displayName} placeholder="Name" className="w-full m-2 p-2 border border-gray-500 bg-black/60 px-5 py-4 placeholder-gray-300 focus:border-white focus:outline-none" />
+      // Passwords are changed with updatePassword, not updateProfile
+      if (pass) {
+        await updatePassword(auth.currentUser, pass);
+        setNewPassword("");
+      }
 
-                <input type="email" ref={email} placeholder="Email" className="w-full m-2 p-2 border border-gray-500 bg-black/60 px-5 py-4 placeholder-gray-300 focus:border-white focus:outline-none" />
+      setMessage("Profile updated successfully.");
+    } catch (error) {
+      if (error.code === "auth/requires-recent-login") {
+        setMessage(
+          "Name saved. To change your password, sign out, sign in again, then try once more."
+        );
+      } else {
+        setMessage(error.message);
+      }
+    }
+  };
 
-                <input type="text" ref={phoneNumber} placeholder="Phone" className="w-full m-2 p-2 border border-gray-500 bg-black/60 px-5 py-4 placeholder-gray-300 focus:border-white focus:outline-none" />
+  return (
+    <div className="min-h-screen bg-linear-to-b from-[#45131a] via-[#1a0508] to-black text-white">
+      <div className="relative z-10 border-b border-white/10 min-h-[80px]">
+        <Header />
+      </div>
 
-                <p className="m-2 text-red-700">{ message }</p>
+      <form onSubmit={handleSubmit} className="mx-auto mt-12 w-11/12 max-w-[550px]">
+        <h1 className="text-3xl md:text-4xl my-4 font-bold text-center">Manage Profile</h1>
 
-                <button type="submit" onClick={ handleClick } className="w-full m-2 p-2 bg-red-600 font-semibold">Submit</button>
-            </form>
-        </div>
-    )
-}
+        <input type="text" value={displayName} placeholder="Name" className={inputClass}
+          onChange={(e) => setDisplayName(e.target.value)}
+        />
 
-export default profile;
+        <input type="email" value={user.email} readOnly
+          className={inputClass + " opacity-60 cursor-not-allowed"}
+        />
+
+        <input type="password" value={newPassword} placeholder="New password (leave blank to keep current)"
+          autoComplete="new-password" className={inputClass}
+          onChange={(e) => setNewPassword(e.target.value)}
+        />
+
+        <p className="my-2 text-red-500">{message}</p>
+
+        <button type="submit" className="w-full my-2 py-3 bg-red-600 hover:bg-red-700 font-semibold">
+          Update
+        </button>
+      </form>
+    </div>
+  );
+};
+
+// On a page refresh, Redux is empty until Firebase restores the session,
+// so wait for the user before rendering the form.
+const Profile = () => {
+  const user = useSelector((store) => store.user);
+
+  if (!user) return <div className="min-h-screen bg-black" />;
+
+  return <ProfileForm user={user} />;
+};
+
+export default Profile;
