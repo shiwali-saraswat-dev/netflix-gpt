@@ -14,11 +14,12 @@ const MainContainer = () => {
     const { original_title, overview, id } = mainMovie;
 
     return (
-        <div className="pt-[30%] bg-black md:pt-0">
+        <div className="relative pt-[30%] bg-black md:pt-0">
             <VideoTitle title={original_title} overview={overview} />
             <VideoBackground movieId={id} />
+            <div className="absolute bottom-0 inset-x-0 h-1/4 bg-linear-to-t from-black pointer-events-none" />
         </div>
-    )
+    );
 }
 
 export default MainContainer;
