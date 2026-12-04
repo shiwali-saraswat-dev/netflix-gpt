@@ -14,4 +14,4 @@ export const API_OPTIONS = {
   }
 };
 
-export const IMG_CDN_URL = "https://occ-0-3752-3646.1.nflxso.net/dnm/api/v6/";
+export const IMG_CDN_URL = "https://image.tmdb.org/t/p/w500";
