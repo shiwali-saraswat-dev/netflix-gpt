@@ -10,12 +10,11 @@ const Header = () => {
   const navigate = useNavigate();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [failedPhoto, setFailedPhoto] = useState(null); // URL that failed to load
   const menuRef = useRef(null);
 
-  // testing purpose only: replace with user?.photoURL once the photo is saved in Redux
-  // const testUser = {
-  //   photoUrl: "https://avatars.githubusercontent.com/u/52657827?s=96&v=4",
-  // };
+  const photo = user?.photoURL || user?.photoUrl || "";
+  const showPhoto = photo && photo !== failedPhoto;
 
   // Close on outside click or Esc
   useEffect(() => {
@@ -39,14 +38,8 @@ const Header = () => {
   const handleSignOut = () => {
     setIsMenuOpen(false);
     signOut(auth)
-      .then(() => {
-        // Sign-out successful.
-        navigate("/");
-      })
-      .catch(() => {
-        // An error happened.
-        navigate("/error");
-      });
+      .then(() => navigate("/"))
+      .catch(() => navigate("/error"));
   };
 
   return (
@@ -57,13 +50,8 @@ const Header = () => {
         <div className="flex items-center gap-5 text-white">
           {/* Search */}
           <button aria-label="Search" className="hover:text-gray-300">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="h-6 w-6"
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" strokeWidth="2" className="h-6 w-6"
             >
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-4-4" />
@@ -72,13 +60,8 @@ const Header = () => {
 
           {/* Notifications */}
           <button aria-label="Notifications" className="relative hover:text-gray-300">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="h-6 w-6"
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6"
             >
               <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
               <path d="M13.7 21a2 2 0 01-3.4 0" />
@@ -96,30 +79,20 @@ const Header = () => {
             <span className="text-sm font-semibold">Children</span>
           </div>
 
-          {/* Avatar + dropdown (this wrapper was missing) */}
+          {/* Avatar + dropdown */}
           <div className="relative" ref={menuRef}>
-            <button
-              onClick={() => setIsMenuOpen((open) => !open)}
-              className="flex items-center gap-2"
-              aria-label="Account menu"
-              aria-haspopup="true"
-              aria-expanded={isMenuOpen}
+            <button onClick={() => setIsMenuOpen((open) => !open)} className="flex items-center gap-2"
+              aria-label="Account menu" aria-haspopup="true" aria-expanded={isMenuOpen}
             >
-              {user?.photoUrl ? (
-                <img
-                  className="h-9 w-9 rounded object-cover"
-                  src={user.photoUrl}
-                  alt="profile"
+              {showPhoto ? (
+                <img className="h-9 w-9 rounded object-cover" src={photo} alt="profile"
+                  referrerPolicy="no-referrer"
+                  onError={() => setFailedPhoto(photo)}
                 />
               ) : (
                 <div className="h-9 w-9 rounded bg-blue-600 flex items-center justify-center">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="white"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    className="h-6 w-6"
+                  <svg viewBox="0 0 24 24" fill="none" stroke="white"
+                    strokeWidth="2" strokeLinecap="round" className="h-6 w-6"
                   >
                     <circle cx="8" cy="9" r="0.8" fill="white" />
                     <circle cx="16" cy="9" r="0.8" fill="white" />
@@ -146,9 +119,7 @@ const Header = () => {
                     Children
                   </li>
                   <li>
-                    <NavLink
-                      to="/profile"
-                      onClick={() => setIsMenuOpen(false)}
+                    <NavLink to="/profile" onClick={() => setIsMenuOpen(false)}
                       className="block px-4 py-3 hover:underline cursor-pointer"
                     >
                       Manage Profiles
@@ -158,12 +129,8 @@ const Header = () => {
                   <li className="px-4 py-3 hover:underline cursor-pointer">Account</li>
                   <li className="px-4 py-3 hover:underline cursor-pointer">Help Centre</li>
                   <li className="mt-1 border-t border-white/10 pt-1">
-                    <button
-                      onClick={handleSignOut}
-                      className="w-full px-4 py-3 text-left hover:underline"
-                    >
-                      Sign out of Netflix
-                    </button>
+                    <button onClick={handleSignOut} className="w-full px-4 py-3 text-left hover:underline"
+                    >Sign out of Netflix</button>
                   </li>
                 </ul>
               </div>
