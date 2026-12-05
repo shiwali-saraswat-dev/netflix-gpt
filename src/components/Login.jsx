@@ -19,7 +19,7 @@ const Login = () => {
     // console.log("password: ", password.current.value);
 
     const message = validateLogin(email.current.value, password.current.value);
-    console.log("message: ", message);
+    // console.log("message: ", message);
     setErrorMessage(message);
 
     if(message) return; // if message exists, return from here only
