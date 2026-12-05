@@ -22,13 +22,10 @@ const Signup = () => {
       .then((userCredential) => {
         // Signed up 
         const user = userCredential.user;
-        console.log("SignUp Success");
-        console.log("User Email: ", user.email)
       })
       .catch((error) => {
         const apiErrorCode = error.code;
         const apiErrorMessage = error.message;
-        // console.log("API Erro: ", apiErrorCode + " - " + apiErrorMessage);
         setErrorMessage(apiErrorCode + " - " + apiErrorMessage);
       });
   }
