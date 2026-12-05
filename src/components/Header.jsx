@@ -4,10 +4,15 @@ import { useNavigate, NavLink } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "../utils/firebase";
 import { LOGO } from "../utils/constants";
+import { toggleGptSearchView } from "../utils/gptSlice";
+import { useDispatch } from "react-redux";
 
 const Header = () => {
-  const user = useSelector((store) => store.user);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  const user = useSelector((store) => store.user);
+  const showGptSearch = useSelector(store => store.gpt.showGptSearch);
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [failedPhoto, setFailedPhoto] = useState(null); // URL that failed to load
@@ -15,6 +20,13 @@ const Header = () => {
 
   const photo = user?.photoURL || user?.photoUrl || "";
   const showPhoto = photo && photo !== failedPhoto;
+
+  const handleSignOut = () => {
+    setIsMenuOpen(false);
+    signOut(auth)
+      .then(() => navigate("/"))
+      .catch(() => navigate("/error"));
+  };
 
   // Close on outside click or Esc
   useEffect(() => {
@@ -35,11 +47,9 @@ const Header = () => {
     };
   }, []);
 
-  const handleSignOut = () => {
-    setIsMenuOpen(false);
-    signOut(auth)
-      .then(() => navigate("/"))
-      .catch(() => navigate("/error"));
+  const handleGptSeachClick = () => {
+    // Toggle GPT Search
+    dispatch(toggleGptSearchView());
   };
 
   return (
@@ -49,35 +59,9 @@ const Header = () => {
       {user && (
         <div className="flex items-center gap-5 text-white">
           {/* Search */}
-          <button aria-label="Search" className="hover:text-gray-300">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" strokeWidth="2" className="h-6 w-6"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-4-4" />
-            </svg>
+          <button onClick={handleGptSeachClick} className="p-2 rounded bg-sky-500 hover:text-gray-300">
+            {showGptSearch ? "Homepage" : "GPT Search"}
           </button>
-
-          {/* Notifications */}
-          <button aria-label="Notifications" className="relative hover:text-gray-300">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6"
-            >
-              <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.7 21a2 2 0 01-3.4 0" />
-            </svg>
-            <span className="absolute -top-2 -right-2 rounded-full bg-red-600 px-1.5 text-xs font-bold">
-              15
-            </span>
-          </button>
-
-          {/* Profile chip */}
-          <div className="hidden md:flex items-center gap-2">
-            <div className="h-8 w-8 rounded bg-gradient-to-br from-pink-500 via-yellow-400 to-blue-500 flex items-center justify-center text-[10px] font-bold">
-              kids
-            </div>
-            <span className="text-sm font-semibold">Children</span>
-          </div>
 
           {/* Avatar + dropdown */}
           <div className="relative" ref={menuRef}>

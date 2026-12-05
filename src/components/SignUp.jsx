@@ -12,13 +12,9 @@ const Signup = () => {
   const password = useRef(null);
 
   const handleClick = () => {
-    console.log("email: ", email.current.value);
-    console.log("password: ", password.current.value);
-
     const message = validateSignUp(email.current.value, password.current.value);
-    console.log("message: ", message)
     setErrorMessage(message);
-
+    
     if(message) return; // if message exists, return from here only
 
     // Sign Up
@@ -32,7 +28,7 @@ const Signup = () => {
       .catch((error) => {
         const apiErrorCode = error.code;
         const apiErrorMessage = error.message;
-        console.log("API Erro: ", apiErrorCode + " - " + apiErrorMessage);
+        // console.log("API Erro: ", apiErrorCode + " - " + apiErrorMessage);
         setErrorMessage(apiErrorCode + " - " + apiErrorMessage);
       });
   }

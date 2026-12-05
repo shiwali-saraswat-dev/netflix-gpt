@@ -6,10 +6,10 @@ const MainContainer = () => {
     const movies = useSelector(store => store.movie?.nowPlayingMovies);
     // if(movies === null) return;
     if (!movies) return;
-    console.log("movies: ", movies);
+    // console.log("movies: ", movies);
 
     const mainMovie = movies[0];
-    console.log("mainMovie : ", mainMovie);
+    // console.log("mainMovie : ", mainMovie);
 
     const { original_title, overview, id } = mainMovie;
 
