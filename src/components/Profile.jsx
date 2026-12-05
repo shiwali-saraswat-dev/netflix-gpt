@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { updateProfile, updatePassword } from "firebase/auth";
 import Header from "./Header";
+import Footer from "./Footer.jsx";
 import { auth } from "../utils/firebase";
 import { addUser } from "../utils/userSlice";
 import { validateProfile } from "../utils/validate";
@@ -143,6 +144,9 @@ const ProfileForm = ({ user }) => {
           Update
         </button>
       </form>
+
+      <Footer />
+
     </div>
   );
 };
