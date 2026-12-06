@@ -1,6 +1,8 @@
 import MovieCard from "./MovieCard";
+import MovieListShimmer from "./MovieListShimmer";
 
 const MovieList = ({ title, movies }) => {
+    if (!movies) return <MovieListShimmer />; // still loading
     // Hide a row if it has no movies (your "Popular" row is empty right now)
     if (!movies?.length) return null;
 

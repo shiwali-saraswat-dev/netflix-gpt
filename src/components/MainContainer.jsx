@@ -1,11 +1,13 @@
 import { useSelector } from 'react-redux';
 import VideoTitle from './VideoTitle';
 import VideoBackground from './VideoBackground';
+import MainContainerShimmer from './MainContainerShimmer';
 
 const MainContainer = () => {
     const movies = useSelector(store => store.movie?.nowPlayingMovies);
-    if (!movies) return;
-
+    if (!movies) return <MainContainerShimmer />;   // null = still loading
+    if (!movies.length) return null;       // [] = loaded, but nothing to show
+    
     const mainMovie = movies[0];
 
     const { original_title, overview, id } = mainMovie;

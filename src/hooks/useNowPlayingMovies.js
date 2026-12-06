@@ -13,7 +13,7 @@ const useNowPlayingMovies = () => {
 
   const getNowPlayingMovies = async () => {
     try {
-      const fetchList = async (lang) => {
+      const fetchList = async (language) => {
       const data = await fetch(
         `https://api.themoviedb.org/3/movie/now_playing?page=1&language=${language}`,
         API_OPTIONS
@@ -41,6 +41,7 @@ const useNowPlayingMovies = () => {
     dispatch(addNowPlayingMovies(movies));
     } catch (error) {
       console.error(error);
+      dispatch(addNowPlayingMovies([]));
     }
   };
 
