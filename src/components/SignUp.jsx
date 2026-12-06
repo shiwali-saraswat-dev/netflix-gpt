@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { getFirebaseErrorKey } from "../utils/firebaseErrors";
 
 const Signup = () => {
+  
   const { t } = useTranslation();
 
   // Store the translation KEY (not the text), so the message
