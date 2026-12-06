@@ -41,7 +41,17 @@
   "gpt": {
     "placeholder": "What would you like to watch today",
     "search": "Search",
-    "searching": "Searching..."
+    "searching": "Searching...",
+    "heading": "Find your next favourite watch",
+    "subheading": "Tell us a mood or a vibe, and let AI pick the movies.",
+    "resultsTitle": "Picked for you",
+    "noResults": "No matches found. Try describing it differently.",
+    "suggestions": {
+      "comedy90s": "Funny 90s comedies",
+      "family": "Feel-good family movies",
+      "thriller": "Edge-of-the-seat thrillers",
+      "romance": "Timeless romantic classics"
+    }
   },
   "footer": {
     "links": {

@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+/* Shimmer: a light band sweeping across a dark block */
+.shimmer {
+  background-color: #1a1a1a;
+  background-image: linear-gradient(90deg, #1a1a1a 0%, #2c2c2c 50%, #1a1a1a 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Respect users who turn animations off in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .shimmer { animation: none; }
+}

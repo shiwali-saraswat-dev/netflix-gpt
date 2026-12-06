@@ -6,14 +6,15 @@ import { addGptMovieResult } from "../utils/gptSlice";
 import { useTranslation } from "react-i18next";
 import useTmdbLanguage from "../hooks/useTmdbLanguage";
 
-const GptSearchBar = () => {
+const suggestionKeys = ["comedy90s", "family", "thriller", "romance"];
+
+const GptSearchBar = ({ loading, setLoading }) => {
     const dispatch = useDispatch(); 
 
     const { t } = useTranslation();
     const language = useTmdbLanguage();
 
     const searchText = useRef(null);
-    const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
     // search movie in TMDB
@@ -23,37 +24,32 @@ const GptSearchBar = () => {
             API_OPTIONS
         );
         const json = await data.json();
-        return json.results;
+        return json.results ?? [];
     };
 
-    const handleGptSearch = async (e) => {
-        e.preventDefault();
-        const query = searchText.current.value.trim();
-        if (!query || loading) return;
+    // Shared by the form and the suggestion chips
+    const runSearch = async (query) => {
+        const text = query.trim();
+        if (!text || loading) return;
 
+        searchText.current.value = text;
         setLoading(true);
         setError("");
 
         const gptQuery =
-        "Act as a Movie Recommendation System and suggest some movies for the query: " +
-        query +
-        ". Only give me names of 5 movies, comma separated like the example result given ahead. Example Result: Gadar, Sholay, Don, Golmaal, Koi Mil Gaya";
+            "Act as a Movie Recommendation System and suggest some movies for the query: " +
+            text +
+            ". Only give me names of 5 movies, comma separated like the example result given ahead. Example Result: Gadar, Sholay, Don, Golmaal, Koi Mil Gaya";
 
-        let gptMovies;
         try {
             const response = await gemini.models.generateContent({
                 model: "gemini-3.5-flash",
                 contents: gptQuery,
             });
 
-            gptMovies = response.text.split(",").map((m) => m.trim()).filter(Boolean);
-            // ["Andaz Apna Apna", "Hera Pheri", "Chupke Chupke", "Jaane Bhi Do Yaaro", "Padosan"]
+            const gptMovies = response.text.split(",").map((m) => m.trim()).filter(Boolean);
 
-            // For each movie I will search TMDB API
-            const promiseArray = gptMovies.map((movie) => searchMovieTMDB(movie));
-            // [Promise, Promise, Promise, Promise, Promise]
-
-            const tmdbResults = await Promise.all(promiseArray);
+            const tmdbResults = await Promise.all(gptMovies.map(searchMovieTMDB));
 
             dispatch(
                 addGptMovieResult({ movieNames: gptMovies, movieResults: tmdbResults })
@@ -61,26 +57,51 @@ const GptSearchBar = () => {
         } catch (err) {
             setError(err.message);
         } finally {
-        setLoading(false);
+            setLoading(false);
         }
     };
 
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        runSearch(searchText.current.value);
+    };
+
     return (
-        <div className="pt-[35%] md:pt-[10%] flex justify-center">
-        <form onSubmit={ handleGptSearch } className="w-full md:w-1/2 bg-black grid grid-cols-12">
-            <input type="text" ref={ searchText }
-            className="p-2 m-2 col-span-9 rounded border border-gray-500 bg-black/60 text-white placeholder-gray-300 focus:border-white focus:outline-none"
-            placeholder={ t("gpt.placeholder") }
-            />
+        <div className="pt-[30%] md:pt-[9%] px-4 text-center text-white">
+            <h1 className="text-3xl md:text-5xl font-bold">{ t("gpt.heading") }</h1>
+            <p className="mt-3 text-gray-300 md:text-lg">{ t("gpt.subheading") }</p>
 
-            <button type="submit" disabled={ loading }
-            className="col-span-3 m-2 py-2 px-4 bg-red-700 text-white rounded-lg disabled:opacity-50"
+            <form onSubmit={handleSubmit}
+                className="mx-auto mt-8 grid w-full max-w-3xl grid-cols-12 gap-2 rounded-lg border border-white/10 bg-black/60 p-2 backdrop-blur-sm"
             >
-            { loading ? t("gpt.searching") : t("gpt.searching") }
-            </button>
+                <input type="text" ref={ searchText } placeholder={ t("gpt.placeholder") } aria-label={ t("gpt.placeholder") }
+                className="col-span-12 sm:col-span-9 rounded border border-gray-500 bg-black/60 p-3 text-white placeholder-gray-300 focus:border-white focus:outline-none"
+                />
 
-            { error && <p className="col-span-12 m-2 text-sm text-red-400">{ error }</p> }
-        </form>
+                <button type="submit" disabled={ loading }
+                className="col-span-12 sm:col-span-3 rounded-lg bg-red-700 px-4 py-3 text-white hover:bg-red-600 disabled:opacity-50"
+                >
+                { loading ? t("gpt.searching") : t("gpt.search") }
+                </button>
+            </form>
+
+            {/* One-click ideas */}
+            <div className="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-2">
+                { suggestionKeys.map((key) => (
+                <button key={ key } type="button" disabled={ loading }
+                    onClick={ () => runSearch(t(`gpt.suggestions.${key}`)) }
+                    className="rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-sm hover:bg-white/20 disabled:opacity-50"
+                >
+                    { t(`gpt.suggestions.${key}`) }
+                </button>
+                )) }
+            </div>
+
+            { error && (
+                <p role="alert" className="mt-3 text-sm text-red-400">
+                { error }
+                </p>
+            ) }
         </div>
     );
 };
