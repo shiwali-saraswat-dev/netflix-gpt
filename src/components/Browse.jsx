@@ -17,19 +17,23 @@ const Browse = () => {
     useTopRatedMovies();
   
     return (
-        <div>
+        <div className="min-h-screen flex flex-col">
             <Header />
-            {
-                showGptSearch ? 
-                    ( <GptSearch /> )
-                :   <>
+
+            <main className="flex-1">
+                { showGptSearch ? (
+                    <GptSearch />
+                ) : (
+                    <>
                         <MainContainer />
                         <SecondaryContainer />
-                    </> 
-            }
+                    </>
+                ) }
+            </main>
+
             <Footer />
         </div>
-    )
+    );
 }
 
 export default Browse;

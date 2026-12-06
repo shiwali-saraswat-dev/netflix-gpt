@@ -2,6 +2,7 @@ import { useSelector } from "react-redux";
 import useMovieTrailer from "../hooks/useMovieTrailer";
 
 const VideoBackground = ({ movieId }) => {
+
   const trailerVideo = useSelector((store) => store.movie?.trailerVideo);
 
   useMovieTrailer(movieId);
@@ -11,8 +12,7 @@ const VideoBackground = ({ movieId }) => {
 
   return (
     <div className="w-full">
-      <iframe
-        className="w-full aspect-video"
+      <iframe className="w-full aspect-video"
         src={
           "https://www.youtube.com/embed/" +
           trailerVideo?.key +
@@ -23,5 +23,7 @@ const VideoBackground = ({ movieId }) => {
       ></iframe>
     </div>
   );
+
 };
+
 export default VideoBackground;

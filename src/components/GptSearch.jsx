@@ -3,10 +3,11 @@ import GptMovieSuggestions from "./GptMovieSuggestions";
 import GptSearchBar from "./GptSearchBar";
 
 const GPTSearch = () => {
+
   return (
     <>
       <div className="fixed -z-10">
-        <img className="h-screen w-screen object-cover" src={BG_URL} alt="background" />
+        <img className="h-screen w-screen object-cover" src={ BG_URL } alt="background" />
       </div>
       <div className="">
         <GptSearchBar />
@@ -14,5 +15,7 @@ const GPTSearch = () => {
       </div>
     </>
   );
+  
 };
+
 export default GPTSearch;

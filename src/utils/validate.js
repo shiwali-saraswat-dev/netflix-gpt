@@ -17,7 +17,7 @@ const NAME_REGEX = /^[a-zA-Z ]{2,50}$/;
 const PHONE_REGEX = /^[6-9]\d{9}$/;
 
 const PASSWORD_HINT =
-    "Password needs 8+ characters with an uppercase letter, a lowercase letter and a number";
+    "validation.passwordWeak";
 
 /**
  * Login: only check the email format and that a password was typed.
@@ -27,8 +27,8 @@ const PASSWORD_HINT =
  * @returns {string|null} The first error message, or null if valid.
  */
 export const validateLogin = (email, password) => {
-    if (!EMAIL_REGEX.test(email)) return "Email ID is not valid";
-    if (!password) return "Password is required";
+    if (!EMAIL_REGEX.test(email)) return "validation.emailInvalid";
+    if (!password) return "validation.passwordRequired";
 
     return null;
 };
@@ -39,8 +39,8 @@ export const validateLogin = (email, password) => {
  * @returns {string|null} The first error message, or null if valid.
  */
 export const validateSignUp = (email, password) => {
-    if (!EMAIL_REGEX.test(email)) return "Email ID is not valid";
-    if (!PASSWORD_REGEX.test(password)) return PASSWORD_HINT;
+    if (!EMAIL_REGEX.test(email)) return "validation.emailInvalid";
+    if (!PASSWORD_REGEX.test(password)) return "validation.passwordWeak";
 
     return null;
 };
@@ -53,7 +53,7 @@ export const validateSignUp = (email, password) => {
  * @returns {string|null} The first error message, or null if valid.
  */
 export const validateProfile = (name, newPassword = "") => {
-    if (!NAME_REGEX.test(name)) return "Name should be 2-50 letters and spaces only";
+    if (!NAME_REGEX.test(name)) return "validation.nameInvalid";
     if (newPassword && !PASSWORD_REGEX.test(newPassword)) return PASSWORD_HINT;
 
     return null;
@@ -64,7 +64,7 @@ export const validateProfile = (name, newPassword = "") => {
  * Note that Firebase's updateProfile cannot store a phone number.
  */
 export const validatePhone = (phone) => {
-    if (!PHONE_REGEX.test(phone)) return "Phone is not valid";
+    if (!PHONE_REGEX.test(phone)) return "validation.phoneInvalid";
 
     return null;
 };
