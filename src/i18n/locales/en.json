@@ -1,0 +1,77 @@
+{
+  "header": {
+    "gptSearch": "GPT Search",
+    "homepage": "Homepage",
+    "manageProfiles": "Manage Profiles",
+    "signOut": "Sign out of Netflix",
+    "language": "Language"
+  },
+  "signup": {
+    "headline": "Unlimited movies, shows, and more",
+    "price": "Starts at ₹149. Cancel at any time.",
+    "prompt": "Ready to watch? Enter your email to create or restart your membership.",
+    "email": "Email address",
+    "password": "Password",
+    "getStarted": "Get Started"
+  },
+  "login": {
+    "enterInfo": "Enter your info to sign in",
+    "getStartedWith": "Or get started with a new account.",
+    "email": "Email address",
+    "password": "Password",
+    "continue": "Continue",
+    "getHelp": "Get Help",
+    "pageProtected": "This page is protected by Google reCAPTCHA to ensure you're not a bot."
+  },
+  "profile": {
+    "title": "Manage Profile",
+    "avatarAlt": "Avatar preview",
+    "photoUrl": "Profile photo URL (leave blank for default)",
+    "name": "Name",
+    "email": "Email",
+    "newPassword": "New password (leave blank to keep current)",
+    "update": "Update",
+    "success": "Profile updated successfully.",
+    "recentLogin": "Name and photo saved. To change your password, sign out, sign in again, then try once more."
+  },
+  "videotitle": {
+    "play": "Play",
+    "moreInfo": "More Info"
+  },
+  "gpt": {
+    "placeholder": "What would you like to watch today",
+    "search": "Search",
+    "searching": "Searching..."
+  },
+  "footer": {
+    "links": {
+      "audioDescription": "Audio Description",
+      "helpCentre": "Help Centre",
+      "giftCards": "Gift Cards",
+      "mediaCentre": "Media Centre",
+      "investorRelations": "Investor Relations",
+      "jobs": "Jobs",
+      "termsOfUse": "Terms of Use",
+      "privacy": "Privacy",
+      "legalNotices": "Legal Notices",
+      "cookiePreferences": "Cookie Preferences",
+      "corporateInformation": "Corporate Information",
+      "contactUs": "Contact Us"
+    },
+    "copyright": "© {{year}} Netflix GPT"
+  },
+  "validation": {
+    "emailInvalid": "Email ID is not valid",
+    "passwordRequired": "Password is required",
+    "passwordWeak": "Password needs 8+ characters with an uppercase letter, a lowercase letter and a number",
+    "nameInvalid": "Name should be 2-50 letters and spaces only",
+    "phoneInvalid": "Phone is not valid",
+    "photoUrlInvalid": "Please enter a valid image URL (http or https)."
+  },
+  "firebaseErrors": {
+    "emailInUse": "This email is already registered. Try signing in instead.",
+    "network": "Network error. Check your internet connection and try again.",
+    "tooManyRequests": "Too many attempts. Please wait a moment and try again.",
+    "generic": "Something went wrong. Please try again."
+  }
+}
