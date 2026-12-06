@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 const VideoTitle = ({ title, overview }) => {
-  
+
   const { t } = useTranslation();
 
   return (
