@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { API_OPTIONS } from "../utils/constants";
 import { addNowPlayingMovies } from "../utils/movieSlice";
 import useTmdbLanguage from "./useTmdbLanguage";
@@ -8,6 +8,10 @@ const useNowPlayingMovies = () => {
 
   // Fetch Data from TMDB API and update store
   const dispatch = useDispatch();
+
+  const nowPlayingMovies = useSelector(
+    (store) => store.movie.nowPlayingMovies
+  );
 
   const language = useTmdbLanguage();
 
@@ -18,7 +22,10 @@ const useNowPlayingMovies = () => {
         `https://api.themoviedb.org/3/movie/now_playing?page=1&language=${language}`,
         API_OPTIONS
       );
+
+      // fetch() doesn't throw on HTTP errors (401, 404...), so check explicitly
       if (!data.ok) throw new Error("TMDB request failed: " + data.status);
+
       return (await data.json()).results;
     };
 
@@ -30,7 +37,10 @@ const useNowPlayingMovies = () => {
 
     let movies = localized;
     if (english) {
+      // Look up English movies by id: { 123: {...}, 456: {...} }
       const englishById = Object.fromEntries(english.map((m) => [m.id, m]));
+
+      // Fill in any title or description that TMDB left empty
       movies = localized.map((m) => ({
         ...m,
         title: m.title || englishById[m.id]?.title || m.original_title,
@@ -41,12 +51,16 @@ const useNowPlayingMovies = () => {
     dispatch(addNowPlayingMovies(movies));
     } catch (error) {
       console.error(error);
+
+      // Store an empty list so the UI stops showing the loading shimmer
       dispatch(addNowPlayingMovies([]));
     }
   };
 
+  // Fetch on mount, and fetch again each time the language changes
   useEffect (() => {
-    getNowPlayingMovies();
+    // Fetch only if the movies aren't already in the store (avoids repeat API calls)
+    !nowPlayingMovies && getNowPlayingMovies();
   }, [language]);
 };
 
