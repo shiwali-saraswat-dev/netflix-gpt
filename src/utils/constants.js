@@ -16,4 +16,12 @@ export const API_OPTIONS = {
   }
 };
 
+// Which movie may be used as the Background Trailer
+export const BACK_TRAILER_FILTER = {
+  allowAdult: false, // false = skip movies TMDB flags as adult
+  genreId: 16,     // null = any genre. 16 = Animation, 10751 = Family
+};
+
 export const IMG_CDN_URL = "https://image.tmdb.org/t/p/w500";
+
+export const BACKDROP_URL = "https://image.tmdb.org/t/p/w1280";
