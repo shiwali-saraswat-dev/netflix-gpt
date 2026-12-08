@@ -90,12 +90,13 @@ const ProfileForm = ({ user }) => {
 
   return (
     <div className="min-h-screen bg-linear-to-b from-[#45131a] via-[#1a0508] to-black text-white">
-      <div className="relative z-10 border-b border-white/10 min-h-[80px]">
+      {/* Reserves the header's height: two stacked rows on mobile, one row on desktop */}
+      <div className="relative z-10 border-b border-white/10 min-h-[9rem] md:min-h-[5rem]">
         <Header />
       </div>
 
-      <form onSubmit={ handleSubmit } className="mx-auto mt-12 w-11/12 max-w-[550px]">
-        <h1 className="text-3xl md:text-4xl my-4 font-bold text-center">{ t("profile.title") }</h1>
+      <form onSubmit={handleSubmit} className="mx-auto mt-6 md:mt-12 w-11/12 max-w-[550px]">
+        <h1 className="text-3xl md:text-4xl font-bold text-center">{t("profile.title")}</h1>
 
         <img src={ photoURL.trim() || USER_AVATAR } alt={ t("profile.avatarAlt") }
           referrerPolicy="no-referrer"
@@ -132,7 +133,7 @@ const ProfileForm = ({ user }) => {
           </p>
         ) }
 
-        <button type="submit" className="w-full my-2 py-3 bg-red-600 hover:bg-red-700 font-semibold">
+        <button type="submit" className="w-full mt-2 mb-6 py-3 bg-red-600 hover:bg-red-700 font-semibold">
           { t("profile.update") }
         </button>
       </form>
@@ -146,7 +147,7 @@ const ProfileForm = ({ user }) => {
 const Profile = () => {
   const user = useSelector((store) => store.user);
 
-  if (!user) return <div className="min-h-screen bg-black" />;
+  if (!user) return <div className="my-6 min-h-screen bg-black" />;
 
   return <ProfileForm user={ user } />;
 };

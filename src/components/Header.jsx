@@ -62,7 +62,7 @@ const Header = () => {
 
       {/* Right side: the language select is always visible,
           the rest only when the user is logged in */}
-      <div className="flex items-center gap-5 text-white">
+      <div className="my-1 flex items-center gap-5 text-white">
         <select value={i18n.resolvedLanguage } onChange={ (e) => i18n.changeLanguage(e.target.value) }
           aria-label={ t("header.language") }
           className="rounded bg-black/70 border border-white/30 px-2 py-2 text-white"

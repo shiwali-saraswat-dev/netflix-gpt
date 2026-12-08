@@ -67,7 +67,7 @@ const GptSearchBar = ({ loading, setLoading }) => {
     };
 
     return (
-        <div className="pt-[30%] md:pt-[9%] px-4 text-center text-white">
+        <div className="my-6 pt-[30%] md:pt-[9%] px-4 text-center text-white">
             <h1 className="text-3xl md:text-5xl font-bold">{ t("gpt.heading") }</h1>
             <p className="mt-3 text-gray-300 md:text-lg">{ t("gpt.subheading") }</p>
 

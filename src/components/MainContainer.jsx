@@ -16,7 +16,7 @@ const MainContainer = () => {
   const { title, overview, id, original_language, backdrop_path } = backgroundTrailerMovie;
 
   return (
-    <div className="bg-black pt-[30%] md:pt-0">
+    <div className="my-3 bg-black pt-[30%] md:pt-0">
       <div className="relative w-full aspect-video overflow-hidden">
         <VideoTitle title={title} overview={overview} />
         <VideoBackground movieId={id} originalLanguage={original_language} backdropPath={backdrop_path} />
