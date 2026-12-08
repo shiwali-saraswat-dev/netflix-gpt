@@ -12,7 +12,7 @@ const usePopularMovies = () => {
 
   const popularMovies = useSelector((store) => store.movie.popularMovies);
 
-  const getPopularMovies = async (language) => {
+  const getPopularMovies = async () => {
     const data = await fetch(
       `https://api.themoviedb.org/3/movie/popular?page=1&language=${language}`,
       API_OPTIONS
