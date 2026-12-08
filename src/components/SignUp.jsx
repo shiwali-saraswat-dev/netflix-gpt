@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef } from "react";
 import Header from "./Header";
 import { BG_URL } from "../utils/constants";
 import { validateSignUp } from "../utils/validate";
@@ -8,7 +8,6 @@ import { useTranslation } from "react-i18next";
 import { getFirebaseErrorKey } from "../utils/firebaseErrors";
 
 const Signup = () => {
-  
   const { t } = useTranslation();
 
   // Store the translation KEY (not the text), so the message
@@ -24,7 +23,10 @@ const Signup = () => {
   const email = useRef(null);
   const password = useRef(null);
 
-  const handleClick = () => {
+  // Runs on form submit: button click AND the Enter key
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
     const emailValue = email.current.value.trim();
     const passwordValue = password.current.value;
 
@@ -32,60 +34,54 @@ const Signup = () => {
     showMessage(key, true);
     if (key) return; // validation failed, stop here
 
-    // Sign Up: On success, the auth listener in App.jsx sets the user in Redux,
+    // On success, the auth listener in App.jsx sets the user in Redux,
     // and PublicRoute redirects to /browse
-    createUserWithEmailAndPassword(auth, emailValue, passwordValue)
-      .then((userCredential) => {
-        // Signed up 
-        const user = userCredential.user;
-      })
-      .catch((error) => {
-        showMessage(getFirebaseErrorKey(error.code), true);
-      });
-  }
+    createUserWithEmailAndPassword(auth, emailValue, passwordValue).catch(
+      (error) => showMessage(getFirebaseErrorKey(error.code), true)
+    );
+  };
 
   return (
-    <div>
+    // Full-height, grows with content; "isolate" keeps the bg image behind
+    <div className="relative isolate min-h-screen">
       <Header />
 
-      {/* Background image with dark overlay */}
-      <div className="absolute inset-0 -z-10">
-        <img className="h-screen w-screen object-cover" src={ BG_URL } alt="background" />
-        <div className="absolute inset-0 bg-black/50"></div>
+      {/* Background image with dark overlay: fixed, so it always covers the screen */}
+      <div className="fixed inset-0 -z-10">
+        <img className="h-full w-full object-cover" src={ BG_URL } alt="" />
+        <div className="absolute inset-0 bg-black/60"></div>
       </div>
 
-      {/* Centered content */}
-      <form onSubmit={ (e) => e.preventDefault() } className="absolute inset-x-0 top-1/3 mx-auto w-8/12 md:w-8/12 text-center text-white">
-        <h1 className="text-4xl md:text-6xl font-bold m-2">
-          { t("signup.headline") }
-        </h1>
+      {/* Centered content: grows with the page, clear of the header */}
+      <main className="flex min-h-screen items-center justify-center px-4 pt-44 pb-12 md:pt-24">
+        <form onSubmit={ handleSubmit } className="w-full max-w-4xl text-center text-white">
+          <h1 className="m-2 text-3xl font-bold leading-tight sm:text-4xl md:text-6xl">{ t("signup.headline") }</h1>
 
-        <h5 className="text-xl md:text-2xl font-semibold m-2">
-          { t("signup.price") }
-        </h5>
+          <h5 className="m-2 text-lg font-semibold sm:text-xl md:text-2xl">{ t("signup.price") }</h5>
 
-        <p className="m-2 mt-6">
-          { t("signup.prompt") }
-        </p>
+          <p className="m-2 mt-4 text-sm sm:text-base md:mt-6">{ t("signup.prompt") }</p>
 
-        <div className="flex flex-col md:flex-row justify-center gap-2 m-2">
-          <input type="text" placeholder={ t("signup.email") } ref={ email } className="p-4 w-full md:w-4/12 bg-black/60 border border-gray-500 rounded" />
+          <div className="m-2 flex flex-col justify-center gap-2 md:flex-row">
+            <input type="text" inputMode="email" autoComplete="email" placeholder={t("signup.email")}
+              aria-label={ t("signup.email") } ref={ email }
+              className="w-full rounded border border-gray-500 bg-black/60 p-4 md:w-4/12"
+            />
 
-          <input type="password" placeholder={ t("signup.password") } ref={ password } className="p-4 w-full md:w-4/12 bg-black/60 border border-gray-500 rounded" />
+            <input type="password" autoComplete="new-password" placeholder={t("signup.password")}
+              aria-label={ t("signup.password") } ref={ password }
+              className="w-full rounded border border-gray-500 bg-black/60 p-4 md:w-4/12"
+            />
 
+            <button type="submit" className="w-full rounded bg-red-600 p-4 px-6 text-lg font-semibold hover:bg-red-700 md:w-auto md:text-xl"
+            >{ t("signup.getStarted") } &gt;</button>
+          </div>
+
+          {/* Below the row, so it can't squeeze the inputs and button */}
           { messageKey && (
-            <p
-              role="alert"
-              className={ `mt-2 ${ isError ? "text-red-400" : "text-green-400" }` }
-            >
-              { t(messageKey) }
-            </p>
+            <p role="alert" className={`mt-2 ${isError ? "text-red-400" : "text-green-400"}`}>{ t(messageKey) }</p>
           ) }
-           
-          <button type="submit" className="p-4 px-6 bg-red-600 hover:bg-red-700 font-semibold text-xl rounded"
-          onClick={ handleClick }>{ t("signup.getStarted") } &gt;</button>
-        </div>
-      </form>
+        </form>
+      </main>
     </div>
   );
 };
