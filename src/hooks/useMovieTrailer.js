@@ -11,7 +11,7 @@ const useMovieTrailer = (movieId) => {
 
   const trailerVideo = useSelector((store) => store.movie.trailerVideo);
 
-  const getMovieVideos = async () => {
+  const getMovieVideos = async (language) => {
     const data = await fetch(
       `https://api.themoviedb.org/3/movie/${movieId}/videos?language=${language}`,
       API_OPTIONS

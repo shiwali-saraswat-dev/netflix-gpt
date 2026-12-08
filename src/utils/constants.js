@@ -12,7 +12,7 @@ export const API_OPTIONS = {
   method: 'GET',
   headers: {
     accept: 'application/json',
-    Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4YzliZWY5ZmE5NmVhNTczYjk4MmZiZGYzYThlOTZkMyIsIm5iZiI6MTc5NjM1MzY1OS4zMTQsInN1YiI6IjZiMTIyZTdiYTRmMzFiMzhhM2RkZWU1NyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.69yyD5ZBPqztJHUrdBGSO9Eh_rU9ky7LgQBqXcXx6P8'
+    Authorization: 'Bearer '+ import.meta.env.VITE_TMDB_KEY
   }
 };
 
