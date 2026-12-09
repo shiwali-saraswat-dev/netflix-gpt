@@ -37,6 +37,17 @@
     "success": "Profile updated successfully.",
     "recentLogin": "Name and photo saved. To change your password, sign out, sign in again, then try once more."
   },
+  "toast": {
+    "creatingAccount": "Creating your account...",
+    "accountCreated": "Account created. Welcome!",
+    "signingIn": "Signing you in...",
+    "signedIn": "Signed in successfully.",
+    "signedOut": "You have been signed out.",
+    "saving": "Saving your profile...",
+    "welcomeBack": "Welcome back, {{ name }}!",
+    "welcomeBackNoName": "Welcome back!",
+    "welcomeNew": "Welcome to Netflix GPT! Your account is ready."
+  },
   "videotitle": {
     "play": "Play",
     "moreInfo": "More Info"
