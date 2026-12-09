@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useSelector } from "react-redux";
-import { useNavigate, NavLink, Link } from "react-router-dom";
+import { useNavigate, NavLink, Link, useLocation } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "../utils/firebase";
 import { LOGO } from "../utils/constants";
@@ -17,6 +17,9 @@ const Header = () => {
   const showGptSearch = useSelector(store => store.gpt.showGptSearch);
 
   const { t, i18n } = useTranslation();
+
+  const { pathname } = useLocation();
+  const isSignupPage = pathname === "/";
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [failedPhoto, setFailedPhoto] = useState(null); // URL that failed to load
@@ -73,6 +76,11 @@ const Header = () => {
             </option>
           )) }
         </select>
+
+        {!user && isSignupPage && (
+          <Link to="/login" lassName="rounded bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700"
+          >{ t("header.signIn") }</Link>
+        )}
 
         { user && (
           <>

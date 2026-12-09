@@ -3,6 +3,7 @@
     "gptSearch": "GPT Search",
     "homepage": "Homepage",
     "manageProfiles": "Manage Profiles",
+    "signIn": "Sign In",
     "signOut": "Sign out of Netflix",
     "language": "Language"
   },
@@ -12,7 +13,9 @@
     "prompt": "Ready to watch? Enter your email to create or restart your membership.",
     "email": "Email address",
     "password": "Password",
-    "getStarted": "Get Started"
+    "getStarted": "Get Started",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in"
   },
   "login": {
     "enterInfo": "Enter your info to sign in",

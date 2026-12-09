@@ -57,7 +57,6 @@ const useMovieTrailer = (movieId, originalLanguage) => {
 
         if (!ignore) dispatch(addTrailerVideo(trailer));
       } catch (error) {
-        console.error(error);
         if (!ignore) dispatch(addTrailerVideo(null));
       }
     };
