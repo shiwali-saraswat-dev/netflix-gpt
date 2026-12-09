@@ -9,7 +9,7 @@ A Netflix-style web app built with React: sign up and sign in, browse movies wit
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black)
 
 **Status:** Version 1.0, first release. More features are planned (see [Coming next](#coming-next)).  
-**Live demo:** <your-live-url, or remove this line until it is deployed>  
+**Live demo:** [Netflix-GPT]https://netflix-gpt-841f3.web.app/
 **Repository:** https://github.com/shiwali-saraswat-dev/netflix-gpt
 
 <!-- Add 2-3 screenshots in docs/screenshots/ -->
@@ -36,11 +36,24 @@ A Netflix-style web app built with React: sign up and sign in, browse movies wit
 - A search bar where you describe what you want to watch
 - An AI model suggests movies, and each suggestion is looked up on TMDB and shown as a movie list
 
+### GPT search flow
+
+```mermaid
+flowchart LR
+  A[User query] --> B[Gemini API]
+  B --> C[5 movie titles]
+  C --> D[TMDB search for each title]
+  D --> E[Redux gptSlice]
+  E --> F[Movie rows]
+```
+
+---
+
 ### Multi-language
 - The interface is available in English and Hindi, with a language select in the header
 
 ### Responsive
-- Works on phones, tablets and desktops
+- Works on phones and desktops
 
 ---
 
@@ -62,9 +75,11 @@ The course uses the OpenAI API for GPT search. This build uses Google Gemini ins
 
 ## What I practiced
 
-- Setting up a React project with Vite and Tailwind CSS
+ Setting up a React project with Vite and Tailwind CSS
 - Routing, protected pages and redirects based on login state
 - Controlled forms, `useRef`, and form validation with regular expressions
+- Showing validation errors under each field, like a server-side framework would
+- Giving feedback with toast notifications (loading, then success or error)
 - Firebase Authentication: sign up, sign in, sign out and profile update
 - Listening to `onAuthStateChanged` and unsubscribing when the component unmounts
 - Redux Toolkit: store, slices, and keeping server data in global state
@@ -73,7 +88,7 @@ The course uses the OpenAI API for GPT search. This build uses Google Gemini ins
 - Building reusable components (movie list and movie card) and reusing them in GPT search
 - Calling an LLM API and combining it with a second API
 - Keeping API keys in `.env` and out of git
-- Adding multi-language support
+- Adding multi-language support, including translated messages
 - Building a responsive layout with Tailwind
 
 ---
