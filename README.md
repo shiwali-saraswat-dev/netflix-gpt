@@ -9,7 +9,6 @@ A Netflix-style web app built with React: sign up and sign in, browse movies wit
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black)
 
 **Status:** Version 1.0, first release. More features are planned (see [Coming next](#coming-next)).  
-**Live demo:** [Netflix-GPT]https://netflix-gpt-841f3.web.app/
 **Repository:** https://github.com/shiwali-saraswat-dev/netflix-gpt
 
 <!-- Add 2-3 screenshots in docs/screenshots/ -->
