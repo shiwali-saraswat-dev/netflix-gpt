@@ -54,7 +54,6 @@ const useMovieList = (endpoint, stateKey, addAction) => {
         // overwrite the list of a different language
         dispatch(addAction({ language, movies }));
       } catch (error) {
-        console.error(error);
         dispatch(addAction({ language, movies: [] })); // stops the shimmer
       }
     };

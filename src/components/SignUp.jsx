@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import Header from "./Header";
 import { BG_URL } from "../utils/constants";
 import { validateSignUp } from "../utils/validate";
@@ -62,12 +63,12 @@ const Signup = () => {
           <p className="m-2 mt-4 text-sm sm:text-base md:mt-6">{ t("signup.prompt") }</p>
 
           <div className="m-2 flex flex-col justify-center gap-2 md:flex-row">
-            <input type="text" inputMode="email" autoComplete="email" placeholder={t("signup.email")}
+            <input type="text" inputMode="email" autoComplete="email" placeholder={ t("signup.email") }
               aria-label={ t("signup.email") } ref={ email }
               className="w-full rounded border border-gray-500 bg-black/60 p-4 md:w-4/12"
             />
 
-            <input type="password" autoComplete="new-password" placeholder={t("signup.password")}
+            <input type="password" autoComplete="new-password" placeholder={ t("signup.password") }
               aria-label={ t("signup.password") } ref={ password }
               className="w-full rounded border border-gray-500 bg-black/60 p-4 md:w-4/12"
             />
@@ -80,6 +81,13 @@ const Signup = () => {
           { messageKey && (
             <p role="alert" className={`mt-2 ${isError ? "text-red-400" : "text-green-400"}`}>{ t(messageKey) }</p>
           ) }
+
+          <p className="mt-6 text-sm text-gray-300 sm:text-base">
+            { t("signup.haveAccount") }{" "}
+            <Link to="/login" className="font-semibold text-white hover:underline">
+              { t("signup.signIn") }
+            </Link>
+          </p>
         </form>
       </main>
     </div>
