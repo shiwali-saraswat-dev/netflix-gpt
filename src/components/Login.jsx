@@ -6,6 +6,7 @@ import Header from "./Header";
 import { validateLogin } from "../utils/validate";
 import { auth } from "../utils/firebase";
 import { getFirebaseErrorKey } from "../utils/firebaseErrors";
+import toast from "react-hot-toast";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ const Login = () => {
   const password = useRef(null);
 
   // Runs on form submit: button click AND the Enter key
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const emailValue = email.current.value.trim();
@@ -27,12 +28,29 @@ const Login = () => {
 
     const key = validateLogin(emailValue, passwordValue);
     setErrorKey(key);
-    if (key) return; // validation failed, stop here
+    if (key) {
+      toast.error(t(key), { id: "form-error" });
+      return;
+    }
 
-    signInWithEmailAndPassword(auth, emailValue, passwordValue)
-      .then(() => navigate("/browse"))
-      // Call setErrorKey directly (it was wrapped in a function that never ran)
-      .catch((error) => setErrorKey(getFirebaseErrorKey(error.code)));
+    const toastId = toast.loading(t("toast.signingIn"));
+
+    try {
+      const { user } = await signInWithEmailAndPassword(auth, emailValue, passwordValue);
+
+      // First name only ("Shiwali Saraswat" becomes "Shiwali"); some accounts have no name yet
+      const firstName = user.displayName?.trim().split(" ")[0];
+
+      toast.success(
+        firstName
+          ? t("toast.welcomeBack", { name: firstName })
+          : t("toast.welcomeBackNoName"),
+        { id: toastId, icon: "👋" }
+      );
+      navigate("/browse");
+    } catch (error) {
+      toast.error(t(getFirebaseErrorKey(error.code)), { id: toastId });
+    }
   };
 
   const inputClass =

@@ -9,6 +9,7 @@ import { validateProfile } from "../utils/validate";
 import { USER_AVATAR } from "../utils/constants.js";
 import { useTranslation } from "react-i18next";
 import { getFirebaseErrorKey } from "../utils/firebaseErrors";
+import toast from "react-hot-toast";
 
 const inputClass =
   "w-full my-2 border border-gray-500 bg-black/60 px-5 py-4 placeholder-gray-300 focus:border-white focus:outline-none";
@@ -30,16 +31,6 @@ const ProfileForm = ({ user }) => {
   const [displayName, setDisplayName] = useState(user.displayName || "");
   const [photoURL, setPhotoURL] = useState(user.photoURL || "");
   const [newPassword, setNewPassword] = useState("");
-  
-  // Store the translation KEY (not the text), so the message
-  // switches language instantly if the user changes language
-  const [messageKey, setMessageKey] = useState(null);
-  const [isError, setIsError] = useState(false);
-
-  const showMessage = (key, error = false) => {
-    setMessageKey(key);
-    setIsError(error);
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -54,12 +45,12 @@ const ProfileForm = ({ user }) => {
     }
 
     if (validationKey) {
-      showMessage(validationKey, true);
+      toast.error(t(validationKey), { id: "form-error" });
       return;
     }
-    showMessage(null);
 
     const finalPhoto = photo || null; // USER_AVATAR
+    const toastId = toast.loading(t("toast.saving"));
 
     try {
       // updateProfile only supports displayName and photoURL
@@ -78,12 +69,12 @@ const ProfileForm = ({ user }) => {
         setNewPassword("");
       }
       
-      showMessage("profile.success", false);
+      toast.success(t("profile.success"), { id: toastId });
     } catch (error) {
       if (error.code === "auth/requires-recent-login") {
-        showMessage("profile.recentLogin", true);
+        toast.error(t("profile.recentLogin"), { id: toastId, duration: 7000 });
       } else {
-        showMessage(getFirebaseErrorKey(error.code), true);
+        toast.error(t(getFirebaseErrorKey(error.code)), { id: toastId });
       }
     }
   };
@@ -124,14 +115,6 @@ const ProfileForm = ({ user }) => {
           aria-label={ t("profile.newPassword") } autoComplete="new-password"
           className={ inputClass } onChange={ (e) => setNewPassword(e.target.value) }
         />
-
-        { messageKey && (
-          <p role={isError ? "alert" : "status"}
-            className={ `my-2 ${isError ? "text-red-500" : "text-green-500"}` }
-          >
-            { t(messageKey) }
-          </p>
-        ) }
 
         <button type="submit" className="w-full mt-2 mb-6 py-3 bg-red-600 hover:bg-red-700 font-semibold">
           { t("profile.update") }

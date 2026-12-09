@@ -7,6 +7,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../utils/firebase";
 import { useTranslation } from "react-i18next";
 import { getFirebaseErrorKey } from "../utils/firebaseErrors";
+import toast from "react-hot-toast";
 
 const Signup = () => {
   const { t } = useTranslation();
@@ -25,7 +26,7 @@ const Signup = () => {
   const password = useRef(null);
 
   // Runs on form submit: button click AND the Enter key
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const emailValue = email.current.value.trim();
@@ -33,13 +34,24 @@ const Signup = () => {
 
     const key = validateSignUp(emailValue, passwordValue);
     showMessage(key, true);
-    if (key) return; // validation failed, stop here
+    if (key) {
+      // Same id each time, so repeated clicks replace the toast instead of stacking
+      toast.error(t(key), { id: "form-error" });
+      return;
+    }
+
+    // One toast that changes from "loading" to success or error
+    const toastId = toast.loading(t("toast.creatingAccount"));
 
     // On success, the auth listener in App.jsx sets the user in Redux,
     // and PublicRoute redirects to /browse
-    createUserWithEmailAndPassword(auth, emailValue, passwordValue).catch(
-      (error) => showMessage(getFirebaseErrorKey(error.code), true)
-    );
+    try {
+      await createUserWithEmailAndPassword(auth, emailValue, passwordValue);
+      // The auth listener in App.jsx sets the user, and PublicRoute redirects to /browse
+      toast.success(t("toast.accountCreated"), { id: toastId });
+    } catch (error) {
+      toast.error(t(getFirebaseErrorKey(error.code)), { id: toastId });
+    }
   };
 
   return (

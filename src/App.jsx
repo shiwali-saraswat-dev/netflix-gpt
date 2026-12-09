@@ -11,6 +11,7 @@ import Login from "./components/Login";
 import Browse from "./components/Browse";
 import Profile from "./components/Profile";
 import Error from "./components/Error";
+import { Toaster } from "react-hot-toast";
 
 // Guard for private pages: logged out -> go to "/"
 const ProtectedRoute = ({ children }) => {
@@ -82,6 +83,23 @@ const AppRoutes = () => {
 function App() {
   return (
     <Provider store={appStore}>
+      <Toaster 
+        position="top-center"
+        containerStyle={{ top: 88 }} // sits below the header
+        toastOptions={{
+          duration: 4000,
+          style: {
+            background: "#141414",
+            color: "#fff",
+            border: "1px solid rgba(255,255,255,0.12)",
+            borderRadius: "8px",
+            padding: "12px 16px",
+            fontSize: "15px",
+          },
+          success: { iconTheme: { primary: "#22c55e", secondary: "#141414" } },
+          error: { iconTheme: { primary: "#e50914", secondary: "#fff" } },
+        }}
+      />
       <AppRoutes />
     </Provider>
   );

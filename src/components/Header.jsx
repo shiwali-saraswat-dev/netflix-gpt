@@ -8,6 +8,7 @@ import { toggleGptSearchView } from "../utils/gptSlice";
 import { useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { SUPPORTED_LANGUAGES } from "../i18n";
+import toast from "react-hot-toast";
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -31,7 +32,10 @@ const Header = () => {
   const handleSignOut = () => {
     setIsMenuOpen(false);
     signOut(auth)
-      .then(() => navigate("/"))
+      .then(() => {
+        toast.success(t("toast.signedOut"));
+        navigate("/");
+      })
       .catch(() => navigate("/error"));
   };
 
@@ -55,8 +59,11 @@ const Header = () => {
   }, []);
 
   const handleGptSeachClick = () => {
-    // Toggle GPT Search
+    // Flip between the home view and the GPT Search view
     dispatch(toggleGptSearchView());
+
+    // The two views live on /browse, so go there if we're on another page (e.g. /profile)
+    if (pathname !== "/browse") navigate("/browse");
   };
 
   return (
@@ -78,7 +85,7 @@ const Header = () => {
         </select>
 
         {!user && isSignupPage && (
-          <Link to="/login" lassName="rounded bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700"
+          <Link to="/login" className="rounded bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700"
           >{ t("header.signIn") }</Link>
         )}
 
